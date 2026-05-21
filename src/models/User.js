@@ -1,5 +1,5 @@
-﻿const { DataTypes, Model } = require('sequelize');
-const sequelize = require('../config/database');
+﻿const { DataTypes, Model } = require("sequelize");
+const sequelize = require("../config/database");
 
 class User extends Model {}
 
@@ -28,19 +28,19 @@ User.init(
     passwordHash: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      field: 'password_hash',
+      field: "password_hash",
     },
     role: {
-      type: DataTypes.ENUM('admin', 'attendant'),
+      type: DataTypes.ENUM("admin", "attendant"),
       allowNull: false,
-      defaultValue: 'attendant',
+      defaultValue: "attendant",
     },
   },
   {
     sequelize,
-    modelName: 'User',
-    tableName: 'users',
-  }
+    modelName: "User",
+    tableName: "users",
+  },
 );
 
 module.exports = User;
