@@ -18,7 +18,7 @@ const swaggerSpec = buildSwaggerSpec(env.swagger.serverUrl);
 
 const corsOptions = {
   origin(origin, callback) {
-    if (!origin || env.cors.origins.includes(origin)) {
+    if (!origin || process.env.CORS_ORIGINS.split(',').includes(origin)) {
       return callback(null, true);
     }
 
